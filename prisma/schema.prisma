@@ -1,0 +1,31 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model DilemmaCard {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  input      String
+  story      String
+  imageUrl   String
+  imagePrompt String
+  createdAt  DateTime @default(now())
+}
+
+model ExampleCard {
+  id        String   @id @default(cuid())
+  input     String
+  story     String
+  sortOrder Int
+  createdAt DateTime @default(now())
+}
