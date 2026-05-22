@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import type { Message } from "@anthropic-ai/sdk/resources/messages";
 import OpenAI from "openai";
 
 import {
@@ -40,9 +41,7 @@ type ConversationCardInput = {
   source: Pick<ConversationCase, "title" | "text"> | { customTopic: string };
 };
 
-function extractTextFromAnthropicResponse(
-  response: Awaited<ReturnType<Anthropic["messages"]["create"]>>,
-) {
+function extractTextFromAnthropicResponse(response: Message) {
   const text = response.content
     .map((part) => (part.type === "text" ? part.text : ""))
     .join("")
